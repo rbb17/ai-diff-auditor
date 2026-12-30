@@ -1,0 +1,97 @@
+{
+  "name": "ai-diff-auditor-vscode",
+  "displayName": "AI Diff Auditor",
+  "description": "Zero-cloud pre-commit & git diff auditor catching AI-agent regressions (weakened tests, permission creep, phantom imports, secret leaks) right in Source Control.",
+  "version": "0.1.0",
+  "publisher": "rbb17",
+  "license": "MIT",
+  "author": {
+    "name": "Rohit Bankar"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rbb17/ai-diff-auditor.git"
+  },
+  "homepage": "https://github.com/rbb17/ai-diff-auditor#readme",
+  "bugs": {
+    "url": "https://github.com/rbb17/ai-diff-auditor/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Linters"
+  ],
+  "keywords": [
+    "ai",
+    "diff",
+    "security",
+    "code-review",
+    "slopsquatting",
+    "git"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "devDependencies": {
+    "@ai-diff-auditor/core": "*",
+    "@types/vscode": "~1.85.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "aiDiffAuditorFindings",
+          "name": "AI Diff Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiDiffAuditor.auditNow",
+        "title": "AI Diff Auditor: Audit Working Tree",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "aiDiffAuditor.auditStaged",
+        "title": "AI Diff Auditor: Audit Staged Changes"
+      },
+      {
+        "command": "aiDiffAuditor.openFinding",
+        "title": "Open Finding"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "aiDiffAuditor.openFinding",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "aiDiffAuditor.auditNow",
+          "when": "view == aiDiffAuditorFindings",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Diff Auditor",
+      "properties": {
+        "aiDiffAuditor.autoAuditOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically audit git diffs when files are saved."
+        }
+      }
+    }
+  }
+}

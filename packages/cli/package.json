@@ -1,0 +1,45 @@
+{
+  "name": "ai-diff-auditor",
+  "version": "0.1.0",
+  "description": "Zero-cloud pre-commit & git diff auditor for AI-generated code changes",
+  "license": "MIT",
+  "author": "Rohit Bankar <rbb17>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rbb17/ai-diff-auditor.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/rbb17/ai-diff-auditor#readme",
+  "bugs": {
+    "url": "https://github.com/rbb17/ai-diff-auditor/issues"
+  },
+  "keywords": [
+    "ai",
+    "git",
+    "pre-commit",
+    "diff",
+    "security",
+    "slopsquatting",
+    "code-review"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "bin": {
+    "ai-diff-auditor": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@ai-diff-auditor/core": "*"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --sourcemap && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "ai-diff-auditor-monorepo",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rbb17/ai-diff-auditor.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@ai-diff-auditor/core && npm run build --workspace=ai-diff-auditor && npm run build --workspace=ai-diff-auditor-vscode",
+    "test": "npm run build --workspace=@ai-diff-auditor/core && npm run build --workspace=ai-diff-auditor && npm test --workspaces --if-present",
+    "typecheck": "npm run build --workspace=@ai-diff-auditor/core && npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

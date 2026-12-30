@@ -1,0 +1,6 @@
+- id: ai-diff-auditor
+  name: AI Diff Auditor
+  description: Audit staged git diffs for weakened tests, permission creep, phantom imports, and secret leaks
+  entry: npx --yes ai-diff-auditor --staged
+  language: system
+  pass_filenames: false
